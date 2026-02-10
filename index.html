@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever With You ❤️</title>
+
+<style>
+*{box-sizing:border-box;font-family:Georgia,serif}
+body{
+  margin:0;
+  padding:20px;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  text-align:center;
+  overflow:hidden;
+}
+h1{color:#c9184a}
+
+button{
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  font-size:1.1rem;
+  font-weight:700;
+  cursor:pointer;
+  margin:15px;
+}
+#yes{background:#ff2f6d;color:white}
+#no{background:#333;color:white;position:absolute}
+
+#message{font-size:20px;font-weight:bold;margin:20px;min-height:30px}
+#gif img{width:220px;border-radius:15px;animation:pop .4s ease}
+@keyframes pop{from{scale:.8;opacity:0}to{scale:1;opacity:1}}
+
+#story{
+  max-width:900px;
+  margin:30px auto;
+  text-align:justify;
+  font-size:18px;
+  line-height:1.9;
+  display:none;
+  background:rgba(255,255,255,0.85);
+  padding:25px;
+  border-radius:20px;
+}
+
+#nextBtn{display:none;background:#c9184a;color:white}
+#gift{display:none;font-size:120px;cursor:pointer;animation:bounce 1.5s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+#ring{display:none;font-size:120px;cursor:pointer}
+#final{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  color:white;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:10;
+}
+#final h2{font-size:3rem;color:#ffb703}
+
+.firework{
+  position:fixed;
+  width:8px;height:8px;
+  background:#ffb703;
+  border-radius:50%;
+  animation:explode 1.2s ease-out forwards;
+}
+@keyframes explode{
+  from{transform:scale(1);opacity:1}
+  to{transform:scale(15);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be Mine Forever? 💍</h1>
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO 💔</button>
+
+<div id="message"></div>
+<div id="gif"></div>
+
+<iframe id="music" width="1" height="1"
+src="https://www.youtube.com/embed/qoqlJGOQtuQ?start=415&end=450&autoplay=0&controls=0&loop=1&playlist=qoqlJGOQtuQ"
+allow="autoplay"></iframe>
+
+<audio id="fireSound" preload="auto">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-firework-explosion-1684.mp3">
+</audio>
+
+<div id="story">
+<p>
+From the moment you walked into my life, something within me quietly changed. It wasn’t loud or dramatic, but it was deep, real, and permanent. You became the calm in my chaos, the smile behind my tired days, and the warmth I never knew I was missing. With you, love stopped being just a word and became a feeling I carry with me every single day. You taught me that love isn’t about perfection, it’s about choosing each other even when things aren’t easy.
+</p>
+
+<p>
+I have seen the world differently since you came into my life. Simple moments now feel special, silence feels comforting, and the future feels less scary because you are a part of it. When I imagine my life ahead, I don’t see grand dreams or unrealistic promises — I see us. I see late-night conversations, shared laughter, holding hands during difficult times, and growing stronger together. I see a partnership built on respect, trust, and endless care.
+</p>
+
+<p>
+You have accepted me with all my flaws, my fears, and my imperfections, and that is something I will always be grateful for. Loving you has taught me patience, understanding, and the importance of standing by someone no matter what. I don’t want a life without problems; I want a life where we face those problems together. I promise to support you, protect your heart, respect your dreams, and always choose you — every single day.
+</p>
+
+<p>
+This is not just a proposal; this is my heart speaking honestly. I don’t promise a fairytale, but I promise loyalty. I don’t promise perfection, but I promise effort. I want to build a life where love grows deeper with time, where we become each other’s safe place, and where forever is not a dream but a decision we make together. If love has a meaning, it is you. And if forever exists, I want to spend it with you.
+</p>
+</div>
+
+<button id="nextBtn">Next ➜</button>
+<div id="gift">🎁</div>
+<div id="ring">💍</div>
+
+<div id="final">
+  <h2>She Said YES ❤️</h2>
+  <p>Forever begins now ✨</p>
+</div>
+
+<script>
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const msg=document.getElementById("message");
+const gif=document.getElementById("gif");
+const story=document.getElementById("story");
+const next=document.getElementById("nextBtn");
+const gift=document.getElementById("gift");
+const ring=document.getElementById("ring");
+const music=document.getElementById("music");
+const final=document.getElementById("final");
+const fireSound=document.getElementById("fireSound");
+
+const sadMessages=[
+"Please think again… 🥺","My heart is breaking 💔","Don’t do this 😭",
+"One chance please ❤️","Love deserves a chance 🥹",
+"I believe in us 💕","Don’t walk away 💔","You mean everything",
+"My world is you 😢","Please don’t say no",
+"I can’t imagine life without you",
+"You are my forever","Choose love ❤️",
+"This hurts so much 💔","My heart still hopes…"
+];
+
+const sadGifs=[
+"https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+"https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+"https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif",
+"https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif",
+"https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif",
+"https://media.giphy.com/media/26ufcVAp3AiJJsrIs/giphy.gif",
+"https://media.giphy.com/media/3oriO6qJiXajN0TyDu/giphy.gif",
+"https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif",
+"https://media.giphy.com/media/7SF5scGB2AFrgsXP63/giphy.gif",
+"https://media.giphy.com/media/3og0IPxMM0erATueVW/giphy.gif",
+"https://media.giphy.com/media/3og0IHx11gZBccA98c/giphy.gif",
+"https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif",
+"https://media.giphy.com/media/1BXa2alBjrCXC/giphy.gif",
+"https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif",
+"https://media.giphy.com/media/3o6ZsY8110mu207jvG/giphy.gif"
+];
+
+let i=0;
+no.onclick=()=>{
+  msg.textContent=sadMessages[i%15];
+  gif.innerHTML=`<img src="${sadGifs[i%15]}">`;
+  no.style.left=Math.random()*(innerWidth-120)+"px";
+  no.style.top=Math.random()*(innerHeight-60)+"px";
+  i++;
+};
+
+yes.onclick=()=>{
+  story.style.display="block";
+  yes.style.display=no.style.display="none";
+  setTimeout(()=>next.style.display="inline-block",1500);
+};
+
+next.onclick=()=>{
+  next.style.display="none";
+  gift.style.display="block";
+};
+
+gift.onclick=()=>{
+  music.src=music.src.replace("autoplay=0","autoplay=1");
+  gift.style.display="none";
+  ring.style.display="block";
+};
+
+ring.onclick=()=>{
+  final.style.display="flex";
+  fireSound.play();
+  for(let j=0;j<30;j++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*innerWidth+"px";
+    f.style.top=Math.random()*innerHeight+"px";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+  }
+};
+</script>
+
+</body>
+  </html>
